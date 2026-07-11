@@ -1,5 +1,4 @@
 ---
-
 pkg_datetime:
   binary_sensor:
     - platform: tod
@@ -20,14 +19,12 @@ pkg_datetime:
       after: "sunset"
       before: "sunrise"
 
-
   template:
     - trigger:
-        - platform: time_pattern
+        - trigger: time_pattern
           minutes: 0
-        - platform: homeassistant
+        - trigger: homeassistant
           event: start
-          id: start
       binary_sensor:
         - name: "datetime_dst"
           unique_id: "544ed945-c652-4c8e-921d-498aa40d897c"

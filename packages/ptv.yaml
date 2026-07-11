@@ -1,10 +1,9 @@
 ---
-
 pkg_ptv:
   template:
     - trigger:
         - platform: time_pattern
-          minutes: /5
+          minutes: "/5"
       sensor:
         # Look for trains that leave from a certain platform
         - name: "ptv_train_from_home"

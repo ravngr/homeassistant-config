@@ -29,7 +29,7 @@ pkg_forecast:
   template:
     - trigger:
         - platform: time_pattern
-          minutes: /5
+          minutes: "/5"
         - platform: state
           entity_id:
             - input_number.forecast_hours
