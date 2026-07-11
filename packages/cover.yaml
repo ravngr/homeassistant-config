@@ -10,8 +10,8 @@ pkg_cover:
           name: "Study Curtains"
           unique_id: "66fe59c2-e95c-4612-884e-7336104858df"
           state: "{{ state_attr('cover.zb_study_cover_curtain', 'current_position') | float(0) > 5 }}"
-          position_template: "{{ state_attr('cover.zb_study_cover_curtain', 'current_position') | float(0) }}"
-          availability_template: "{{ is_state('cover.zb_study_cover_curtain', ['open', 'closed']) }}"
+          position: "{{ state_attr('cover.zb_study_cover_curtain', 'current_position') | float(0) }}"
+          availability: "{{ is_state('cover.zb_study_cover_curtain', ['open', 'closed']) }}"
           open_cover:
             action: cover.open_cover
             data:
@@ -31,13 +31,13 @@ pkg_cover:
               position: "{{ position }}"
 
         - device_class: curtain
-          default_entity_id: master_curtain
+          default_entity_id: cover.master_curtain
           <<: *curtain_common
           name: "Master Bedroom Curtains"
           unique_id: "f7131551-49c7-4ce1-807a-433f369cda7a"
           state: "{{ state_attr('cover.zb_master_cover_curtain', 'current_position') | float(0) > 5 }}"
-          position_template: "{{ state_attr('cover.zb_master_cover_curtain', 'current_position') | float(0) }}"
-          availability_template: "{{ is_state('cover.zb_master_cover_curtain', ['open', 'closed']) }}"
+          position: "{{ state_attr('cover.zb_master_cover_curtain', 'current_position') | float(0) }}"
+          availability: "{{ is_state('cover.zb_master_cover_curtain', ['open', 'closed']) }}"
           open_cover:
             action: cover.open_cover
             data:
@@ -57,13 +57,13 @@ pkg_cover:
               position: "{{ position }}"
 
         - device_class: curtain
-          default_entity_id: kids_bedroom_curtain
+          default_entity_id: cover.kids_bedroom_curtain
           <<: *curtain_common
           name: "Kid's Bedroom Curtains"
           unique_id: "9f404f1f-547f-45d2-931f-878ab4f0e46b"
           state: "{{ state_attr('cover.zb_kids_cover_curtain', 'current_position') | float(0) > 5 }}"
-          position_template: "{{ state_attr('cover.zb_kids_cover_curtain', 'current_position') | float(0) }}"
-          availability_template: "{{ is_state('cover.zb_kids_cover_curtain', ['open', 'closed']) }}"
+          position: "{{ state_attr('cover.zb_kids_cover_curtain', 'current_position') | float(0) }}"
+          availability: "{{ is_state('cover.zb_kids_cover_curtain', ['open', 'closed']) }}"
           open_cover:
             action: cover.open_cover
             data:
@@ -83,7 +83,7 @@ pkg_cover:
               position: "{{ position }}"
 
         - device_class: blind
-          default_entity_id: lounge_blind
+          default_entity_id: cover.lounge_blind
           optimistic: true
           name: "Lounge Blinds"
           unique_id: "ebb8fb57-9b16-43cc-b2a5-9ab7c3dfbdd4"
@@ -97,8 +97,8 @@ pkg_cover:
               int(50)) |
               abs > 5
             }}
-          position_template: "{{ state_attr('cover.zb_lounge_cover_blind', 'current_position') | int(0) }}"
-          availability_template: "{{ is_state('cover.zb_lounge_cover_blind', ['open', 'closed']) }}"
+          position: "{{ state_attr('cover.zb_lounge_cover_blind', 'current_position') | int(0) }}"
+          availability: "{{ is_state('cover.zb_lounge_cover_blind', ['open', 'closed']) }}"
           open_cover:
             action: cover.set_cover_position
             data_template:
