@@ -15,12 +15,6 @@ pkg_pyscript:
         # pragma: allowlist nextline secret
         auth_password: password
 
-      # ntfy
-      ntfy:
-        url: !secret ntfy_url
-        token: !secret ntfy_token
-        timeout: 5.0
-
       # OPNsense API key
       opnsense:
         api_host: !secret opnsense_api_host
