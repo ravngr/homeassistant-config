@@ -41,34 +41,12 @@ pkg_boot:
                 - action: input_boolean.turn_off
                   target:
                     entity_id: input_boolean.shutdown_ok
-                # - action: pyscript.ntfy_publish
-                #   data:
-                #     <<: &ntfy-common
-                #       topic: home
-                #       click: !secret homeassistant_external_url
-                #       markdown: true
-                #       icon: "{{ states('sensor.secret_homeassistant_external_url') }}/static/icons/favicon-192x192.png"
-                #     title: "Home Assistant Startup"
-                #     tags:
-                #       - white_check_mark
-                #       - house
-                #       - app_homeassistant
-                #     message: "Started Home assistant version **{{ states('sensor.current_version') }}**"
-                - action: notify.mobile_app_toast_phone
+                - action: notify.send_message
+                  target:
+                    entity_id: notify.home_assistant_chris_harrison
                   data:
-                    message: Startup
-                    title: Home Assistant Status
-                    data:
-                      <<: &status-notification-common
-                        channel: Status
-                        sticky: "true"
-                        persistent: true
-                        tag: status
-                        chronometer: true
-                        visibility: public
-                      when: "{{ (now() + timedelta(minutes=1)) | as_timestamp | int }}"
-                      timeout: 60
-                      notification_icon: mdi:check
+                    message: "Started Home assistant version **{{ states('sensor.current_version') }}**"
+                    title: "Home Assistant Startup"
                 - if:
                     - condition: state
                       entity_id: switch.ip_phone_study
@@ -84,28 +62,12 @@ pkg_boot:
                 - action: input_boolean.turn_on
                   target:
                     entity_id: input_boolean.shutdown_ok
-                # - action: pyscript.ntfy_publish
-                #   data:
-                #     <<: *ntfy-common
-                #     title: "Home Assistant Shutdown"
-                #     priority: "4"
-                #     tags:
-                #       - warning
-                #       - house
-                #       - app_homeassistant
-                #     message: "Stopping Home assistant version **{{ states('sensor.current_version') }}**"
-                - action: notify.mobile_app_toast_phone
+                - action: notify.send_message
+                  target:
+                    entity_id: notify.home_assistant_chris_harrison
                   data:
-                    message: Shutdown
-                    title: Home Assistant Status
-                    data:
-                      <<: *status-notification-common
-                      when: "{{ (now() + timedelta(minutes=10)) | as_timestamp | int }}"
-                      importance: high
-                      timeout: 600
-                      vibrationPattern: 100, 100, 100, 100
-                      notification_icon: mdi:alert
-                      condition:
+                    message: "Stopping Home assistant version **{{ states('sensor.current_version') }}**"
+                    title: "Home Assistant Shutdown"
                 - if:
                     - condition: state
                       entity_id: switch.ip_phone_study
