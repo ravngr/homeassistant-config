@@ -16,9 +16,9 @@ pkg_school:
 
   template:
     - trigger:
-        - platform: time_pattern
+        - trigger: time_pattern
           minutes: 0
-    - binary_sensor:
+      binary_sensor:
         - name: "school_term"
           icon: "mdi:school"
           unique_id: "67171683-93c2-4530-9fa5-91845909fd74"
