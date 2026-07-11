@@ -1,5 +1,4 @@
 ---
-
 pkg_school:
   schedule:
     school_pickup_dropoff:
@@ -15,7 +14,6 @@ pkg_school:
       thursday: *school_pickup_dropoff_times
       friday: *school_pickup_dropoff_times
 
-
   template:
     - trigger:
         - platform: time_pattern
@@ -29,14 +27,6 @@ pkg_school:
           state: >
             {%- set d = now().date().year, now().date().month, now().date().day -%}
             {{-
-              (2024, 1, 29) <= d <= (2024, 3, 28) or
-              (2024, 4, 15) <= d <= (2024, 6, 28) or
-              (2024, 7, 15) <= d <= (2024, 9, 20) or
-              (2024, 10, 7) <= d <= (2024, 12, 20) or
-              (2025, 1, 28) <= d <= (2025, 4, 4) or
-              (2025, 4, 22) <= d <= (2025, 7, 4) or
-              (2025, 7, 21) <= d <= (2025, 9, 19) or
-              (2025, 10, 6) <= d <= (2025, 12, 19) or
               (2026, 1, 27) <= d <= (2026, 3, 13) or
               (2026, 3, 30) <= d <= (2026, 6, 19) or
               (2026, 7, 6) <= d <= (2026, 9, 18) or
@@ -69,7 +59,6 @@ pkg_school:
               and is_state('schedule.school_pickup_dropoff', 'on')
             }}
           device_class: motion
-
 
   homeassistant:
     customize:
