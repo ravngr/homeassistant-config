@@ -1,0 +1,7 @@
+---
+pkg_webrtc:
+  media_player:
+    - platform: webrtc
+      name: doorbell_talk
+      stream: doorbell_talk
+      audio: pcmu/8000
