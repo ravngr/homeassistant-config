@@ -1,0 +1,9 @@
+---
+pkg_alarm:
+  alarm_control_panel:
+    - platform: manual
+      unique_id: c062f316-3100-4578-9c06-d7ceff4fcf07
+      name: "Home Alarm"
+      arming_time: 30
+      code_arm_required: false
+      code: !secret alarm_code
